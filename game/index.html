@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Trick Duel</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="stars"></div>
+  <div class="hills"></div>
+</div>
+
+<main id="table" aria-label="Moonlit Trick Duel table">
+  <header id="hud">
+    <div class="hud-brand">
+      <span class="hud-moon" aria-hidden="true">&#9790;</span>
+      <div>
+        <h1>Moonlit Trick Duel</h1>
+        <p id="round-line">Round 1 &middot; first to 30</p>
+      </div>
+    </div>
+    <div id="scoreboard" aria-label="Score">
+      <div class="score you">
+        <span class="score-name">You</span>
+        <strong id="score-you">0</strong>
+        <span id="lives-you" class="lives" aria-label="Your lives"></span>
+      </div>
+      <div id="trump-badge" aria-label="Trump suit">
+        <span class="trump-label">TRUMP</span>
+        <span id="trump-icon"></span>
+        <span id="trump-name">Moon</span>
+      </div>
+      <div class="score luna">
+        <span class="score-name">Luna</span>
+        <strong id="score-luna">0</strong>
+        <span id="lives-luna" class="lives" aria-label="Luna lives"></span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound: on</button>
+      <button id="btn-restart" type="button" title="Restart match (R)">Restart</button>
+    </div>
+  </header>
+
+  <section id="opponent" aria-label="Luna">
+    <div class="player-tag luna-tag">
+      <span class="avatar luna-avatar" aria-hidden="true">&#9790;</span>
+      <div>
+        <strong>Luna</strong>
+        <span id="luna-intent">Luna watches the moon.</span>
+      </div>
+      <span id="luna-count" class="card-count">8 cards</span>
+    </div>
+    <div id="luna-hand" class="hand backs" aria-label="Luna hand, face down"></div>
+  </section>
+
+  <section id="center" aria-label="Trick area">
+    <div id="trick-zone">
+      <div class="trick-slot" id="slot-luna">
+        <span class="slot-label">Luna</span>
+        <div class="slot-card"></div>
+      </div>
+      <div id="trick-info">
+        <p id="message" role="status">Press Start to duel.</p>
+        <p id="trick-meta">Trick 1 of 8</p>
+        <div id="streak-meter" aria-label="Streak"></div>
+      </div>
+      <div class="trick-slot" id="slot-you">
+        <span class="slot-label">You</span>
+        <div class="slot-card"></div>
+      </div>
+    </div>
+    <div id="round-banner" hidden></div>
+  </section>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div class="player-tag you-tag">
+      <span class="avatar you-avatar" aria-hidden="true">&#9733;</span>
+      <div>
+        <strong>You</strong>
+        <span id="you-hint">Follow suit if you can. The golden Moon Ace always wins its trick.</span>
+      </div>
+      <span id="you-count" class="card-count">8 cards</span>
+    </div>
+    <div id="your-hand" class="hand" aria-label="Your hand"></div>
+    <p id="controls-hint">Click a glowing card, or press 1&ndash;8. Arrow keys + Enter also work.</p>
+  </section>
+</main>
+
+<div id="overlay-title" class="overlay">
+  <div class="panel title-panel">
+    <div class="title-moon" aria-hidden="true">&#9790;</div>
+    <h2>Moonlit Trick Duel</h2>
+    <p class="tagline">Outwit Luna under a paper moon. Eight cards, four suits, one golden ace.</p>
+    <ul class="rules">
+      <li><strong>Follow suit</strong> when you can &mdash; the highest trump, else the highest led card, takes the trick.</li>
+      <li>The <strong class="gold">golden Moon Ace</strong> may be played any time and always wins its trick for <strong>3 points</strong>.</li>
+      <li>Win <strong>3 tricks in a row</strong> for a +2 moonlit-chain bonus. Lose a round by 5+ tricks and lose a life.</li>
+      <li>First to <strong>30 points</strong> wins the duel. Trump rotates every round.</li>
+    </ul>
+    <button id="btn-start" type="button" class="big-btn">Start the duel</button>
+    <p class="keys">Keyboard: 1&ndash;8 play a card &middot; arrows + Enter &middot; R restart &middot; M sound</p>
+  </div>
+</div>
+
+<div id="overlay-end" class="overlay" hidden>
+  <div class="panel end-panel">
+    <div id="end-art" aria-hidden="true">&#9790;</div>
+    <h2 id="end-title">You win the duel</h2>
+    <p id="end-line">The moon keeps your name tonight.</p>
+    <p id="end-score" class="end-score">30 &ndash; 0</p>
+    <div id="end-stats" class="end-stats"></div>
+    <button id="btn-again" type="button" class="big-btn">Duel again</button>
+  </div>
+  <div id="flourish" aria-hidden="true"></div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
